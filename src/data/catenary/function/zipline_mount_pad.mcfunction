@@ -31,7 +31,7 @@ class ZiplineMountPad(CustomBlock):
       execute positioned ~ ~2 ~ unless entity @e[type=item_display,tag=catenary.end_point,distance=..3,limit=1] run return fail
       execute positioned ~ ~2 ~ as @n[type=item_display,tag=catenary.end_point,distance=..3] unless data entity @s data.zipline_data run return fail
 
-      execute align xyz as @e[type=#catenary:can_ride_zipline,dy=0] if function catenary:zipline/may_ride_zipline run tag @s add catenary.zipline.may_board
+      execute align xyz as @e[type=#catenary:can_ride_zipline,predicate=catenary:can_ride_zipline,dy=0] if function catenary:zipline/may_ride_zipline run tag @s add catenary.zipline.may_board
       execute align xyz unless entity @e[type=#catenary:can_ride_zipline,tag=catenary.zipline.may_board,dy=0,limit=1] run return fail
 
       execute align xyz as @e[type=#catenary:can_ride_zipline,tag=catenary.zipline.may_board,dy=0,limit=1,sort=random] run function catenary:zipline/init_boarder

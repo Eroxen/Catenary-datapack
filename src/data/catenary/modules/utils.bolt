@@ -22,7 +22,7 @@ def add_loot_table(item):
         "pools": [{"rolls": 1,"entries": [{
             "type": "minecraft:item",
             "name": f'minecraft:{item.base_item}',
-            "functions": [{"function": "minecraft:set_components","components": item.components}]
+            "modifier": [{"type": "minecraft:set_components","components": item.components}]
         }]}]
     }
     item.loot_table = path

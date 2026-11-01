@@ -4,7 +4,7 @@ terms = []
 
 for x in range(-5, 6):
   terms.append({
-      "condition": "minecraft:location_check",
+      "type": "minecraft:location_check",
       "offsetX": x,
       "offsetY": 0,
       "offsetZ": 0,
@@ -17,7 +17,7 @@ for x in range(-5, 6):
     })
 
 predicate ~/row {
-  "condition": "minecraft:any_of",
+  "type": "minecraft:any_of",
   "terms": terms
 }
 
@@ -26,7 +26,7 @@ terms = []
 for x in range(-5, 6):
   for z in range(-5, 6):
     terms.append({
-        "condition": "minecraft:location_check",
+        "type": "minecraft:location_check",
         "offsetX": x,
         "offsetY": 0,
         "offsetZ": z,
@@ -39,7 +39,7 @@ for x in range(-5, 6):
       })
 
 predicate ~/plane {
-  "condition": "minecraft:any_of",
+  "type": "minecraft:any_of",
   "terms": terms
 }
 
@@ -55,7 +55,7 @@ function ~/scan_row:
   for x in range(-5, 6):
     path = ~/../scan_block
     command = f"$execute positioned ~{x} ~ ~ " + 'if predicate {\
-      "condition": "minecraft:location_check",\
+      "type": "minecraft:location_check",\
       "predicate": {\
         "block": {\
           "blocks": "minecraft:barrel",\
@@ -69,7 +69,7 @@ function ~/broken:
   scoreboard players set #custom_block.retrieved_item catenary.calc 0
   execute as @e[type=item,distance=..2] if items entity @s contents minecraft:barrel[!minecraft:custom_data]:
     execute if score #custom_block.retrieved_item catenary.calc matches 1 run return fail
-    raw item modify entity @s contents [{function:"minecraft:set_count","count":-1,"add":true}]
+    raw item modify entity @s contents [{type:"minecraft:set_count","count":-1,"add":true}]
     scoreboard players set #custom_block.retrieved_item catenary.calc 1
   function ~/../broken_delegate
   kill @s

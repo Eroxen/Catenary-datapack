@@ -1,6 +1,7 @@
 {
   "values": [
     "minecraft:player",
+    "minecraft:armor_stand",
     "#taglib:passive",
     "#taglib:neutral",
     "#taglib:hostile"

@@ -13,7 +13,7 @@ colors = ["white", "light_gray", "gray", "black", "brown", "red", "orange", "yel
 colored_glass_panes = []
 for color in colors:
   colored_glass_panes.append(f"minecraft:{color}_stained_glass_pane")
-woods = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped"]
+# woods = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped"]
 
 
 class RopeMaterialConfig(MaterialConfig):
@@ -32,7 +32,7 @@ class RopeMaterials(CatenaryMaterials):
                         "type": "block",
                         "axis": "x",
                         "block_state": {
-                          "Properties": {
+                          "properties": {
                             "in_wall": "true"
                           }
                         }
@@ -49,7 +49,7 @@ class RopeMaterials(CatenaryMaterials):
                         "type": "block",
                         "axis": "y",
                         "block_state": {
-                          "Properties": {
+                          "properties": {
                             "in_wall": "true"
                           }
                         }
@@ -62,7 +62,7 @@ class RopeMaterials(CatenaryMaterials):
                         "type": "block",
                         "axis": "y",
                         "block_state": {
-                          "Properties": {
+                          "properties": {
                             "half": "lower"
                           }
                         }
@@ -85,7 +85,7 @@ class DecorationMaterials(CatenaryMaterials):
                         "offset_y": -0.75,
                         "light": 15,
                         "block_state": {
-                          "Properties": {
+                          "properties": {
                             "hanging": "false"
                           }
                         }
@@ -95,7 +95,7 @@ class DecorationMaterials(CatenaryMaterials):
                         "offset_y": -0.75,
                         "light": 10,
                         "block_state": {
-                          "Properties": {
+                          "properties": {
                             "hanging": "false"
                           }
                         }
@@ -226,12 +226,12 @@ class WorkbenchGui(Gui):
     for material in RopeMaterials.materials:
       execute if items block ~ ~ ~ f"container.{named_slots['rope_1'].slot}" material.tag_location:
         data modify storage catenary:calc internal.settings.rope.provider set value material.provider
-        data modify storage catenary:calc internal.settings.rope.provider.block_state.Name set from storage catenary:calc gui.data.inputs.rope_1.id
+        data modify storage catenary:calc internal.settings.rope.provider.block_state.id set from storage catenary:calc gui.data.inputs.rope_1.id
         if material.mapping is not None:
           for k, v in material.mapping.items():
-            execute if data storage catenary:calc internal.settings.rope.provider.block_state{Name:k} run data modify storage catenary:calc internal.settings.rope.provider.block_state.Name set value v
+            execute if data storage catenary:calc internal.settings.rope.provider.block_state{id:k} run data modify storage catenary:calc internal.settings.rope.provider.block_state.id set value v
 
-    data modify storage catenary:calc internal.temp.main_rope_block set string storage catenary:calc internal.settings.rope.provider.block_state.Name 10
+    data modify storage catenary:calc internal.temp.main_rope_block set string storage catenary:calc internal.settings.rope.provider.block_state.id 10
 
     ### sag ###
     data modify storage catenary:calc internal.settings.sag set from storage catenary:calc internal.temp.sag
@@ -253,14 +253,14 @@ class WorkbenchGui(Gui):
           slot = f"container.{named_slots[slot_name].slot}"
           for material in DecorationMaterials.materials:
             execute if items block ~ ~ ~ slot material.tag_location run data modify storage catenary:calc internal.workbench.material set value material.provider
-          execute if data storage catenary:calc internal.workbench.material{type:"block"} unless data storage catenary:calc internal.workbench.material.block_state.Name run data modify storage catenary:calc internal.workbench.material.block_state.Name set from storage catenary:calc f"gui.data.inputs.{slot_name}.id"
+          execute if data storage catenary:calc internal.workbench.material{type:"block"} unless data storage catenary:calc internal.workbench.material.block_state.id run data modify storage catenary:calc internal.workbench.material.block_state.id set from storage catenary:calc f"gui.data.inputs.{slot_name}.id"
           execute if data storage catenary:calc internal.workbench.material{type:"item"} unless data storage catenary:calc internal.workbench.material.item.id run data modify storage catenary:calc internal.workbench.material.item.id set from storage catenary:calc f"gui.data.inputs.{slot_name}.id"
-          execute if data storage catenary:calc internal.workbench.material{type:"block"} if data storage catenary:calc f'gui.data.inputs.{slot_name}.components."minecraft:block_state"' run data modify storage catenary:calc internal.workbench.material.block_state.Properties merge from storage catenary:calc f'gui.data.inputs.{slot_name}.components."minecraft:block_state"'
+          execute if data storage catenary:calc internal.workbench.material{type:"block"} if data storage catenary:calc f'gui.data.inputs.{slot_name}.components."minecraft:block_state"' run data modify storage catenary:calc internal.workbench.material.block_state.properties merge from storage catenary:calc f'gui.data.inputs.{slot_name}.components."minecraft:block_state"'
           execute if data storage catenary:calc internal.workbench.material{type:"item"} if data storage catenary:calc f'gui.data.inputs.{slot_name}.components."minecraft:block_state"' run data modify storage catenary:calc internal.workbench.material.item.components."minecraft:block_state" merge from storage catenary:calc f'gui.data.inputs.{slot_name}.components."minecraft:block_state"'
       
       function ~/process_decoration:
         execute if data storage catenary:calc internal.workbench.material{type:"block"}:
-          data modify storage catenary:calc internal.temp.item_id set string storage catenary:calc internal.workbench.material.block_state.Name 10
+          data modify storage catenary:calc internal.temp.item_id set string storage catenary:calc internal.workbench.material.block_state.id 10
           function ~/macro_block with storage catenary:calc internal.temp
           function ~/macro_block:
             $data modify storage catenary:calc gui.data.output.components."minecraft:lore" append value {"translate":"","fallback":"  Block: %s","with":[{"translate":"block.minecraft.$(item_id)"}],"italic":false,"color":"light_purple"}
@@ -345,7 +345,7 @@ class WorkbenchBlock(CustomBlock):
   entity_tags = ["catenary.entity", "catenary.custom_block", "catenary.custom_block.component.gui"]
 
   def on_placed(cls):
-    data modify block ~ ~ ~ CustomName set value cls.item.components['minecraft:item_name']
+    data modify block ~ ~ ~ Customid set value cls.item.components['minecraft:item_name']
 
     offset = 0.0015
     DSP_SCL = Float(1.008)

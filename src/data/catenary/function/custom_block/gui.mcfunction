@@ -1,16 +1,16 @@
 function ~/give_item_from_storage:
   function ~/macro_comp:
-    $loot give @s loot {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"$(id)","functions":[{"function":"minecraft:set_components","components":$(components)},{"function":"minecraft:set_count","count":$(count)}]}]}]}
+    $loot give @s loot {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"$(id)","modifier":[{"type":"minecraft:set_components","components":$(components)},{"type":"minecraft:set_count","count":$(count)}]}]}]}
   function ~/macro_no_comp:
-    $loot give @s loot {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"$(id)","functions":[{"function":"minecraft:set_count","count":$(count)}]}]}]}
+    $loot give @s loot {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"$(id)","modifier":[{"type":"minecraft:set_count","count":$(count)}]}]}]}
   execute if data storage catenary:calc gui.give_item.components run return run function ~/macro_comp with storage catenary:calc gui.give_item
   function ~/macro_no_comp with storage catenary:calc gui.give_item
 
 function ~/give_item_from_slot:
   function ~/macro_comp:
-    $loot give @s loot {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"$(id)","functions":[{"function":"minecraft:set_components","components":$(components)},{"function":"minecraft:set_count","count":$(count)}]}]}]}
+    $loot give @s loot {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"$(id)","modifier":[{"type":"minecraft:set_components","components":$(components)},{"type":"minecraft:set_count","count":$(count)}]}]}]}
   function ~/macro_no_comp:
-    $loot give @s loot {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"$(id)","functions":[{"function":"minecraft:set_count","count":$(count)}]}]}]}
+    $loot give @s loot {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"$(id)","modifier":[{"type":"minecraft:set_count","count":$(count)}]}]}]}
   command = '$execute if data block ~ ~ ~ Items[{Slot:$(Slot)b}].components run return run function ' + ~/macro_comp + ' with block ~ ~ ~ Items[{Slot:$(Slot)b}]'
   raw command
   command = '$function ' + ~/macro_no_comp + ' with block ~ ~ ~ Items[{Slot:$(Slot)b}]'

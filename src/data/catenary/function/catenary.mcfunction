@@ -67,7 +67,7 @@ function ~/hit_end_point:
   scoreboard players operation #search catenary.id = @s catenary.id
   execute if score #survival_or_adventure catenary.calc matches 1:
     function ~/spawn_loot:
-      $loot spawn ~ ~ ~ loot {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"$(id)","functions":[{"function":"minecraft:set_components","components":$(components)},{"function":"minecraft:set_count","count":$(count)}]}]}]}
+      $loot spawn ~ ~ ~ loot {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"$(id)","modifier":[{"type":"minecraft:set_components","components":$(components)},{"type":"minecraft:set_count","count":$(count)}]}]}]}
     function ~/spawn_loot with entity @s item
   kill @s
   scoreboard players add #catenary.broken catenary.calc 1
@@ -98,7 +98,7 @@ function ~/visualise_points:
     data remove storage catenary:calc internal.visualise.points[0]
     execute if data storage catenary:calc internal.visualise.points[0] run function ~/
   function ~/particle:
-    $particle minecraft:block_marker{block_state:{Name:"minecraft:sunflower",Properties:{half:"upper"}}} $(x) $(y) $(z)
+    $particle minecraft:block_marker{block_state:{id:"minecraft:sunflower",properties:{half:"upper"}}} $(x) $(y) $(z)
 
 function ~/prepare_zipline_data:
   data modify storage catenary:calc catenary.zipline_data set value {}
@@ -221,7 +221,7 @@ function ~/spawn_chains:
     function ~/../../display_provider/next
     execute if data storage catenary:calc internal.summon.points[0] run function ~/
   function ~/particle:
-    $particle minecraft:block_marker{block_state:{Name:"minecraft:sunflower",Properties:{half:"upper"}}} $(x) $(y) $(z)
+    $particle minecraft:block_marker{block_state:{id:"minecraft:sunflower",properties:{half:"upper"}}} $(x) $(y) $(z)
 
 function ~/display_provider:
   function ~/init_rope:

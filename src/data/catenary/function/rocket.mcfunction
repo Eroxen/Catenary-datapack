@@ -14,21 +14,19 @@ advancement PATH revoke_on_join({
     "requirement": {
       "trigger": "minecraft:item_used_on_block",
       "conditions": {
-        "location": [
-          {
-            "condition": "minecraft:match_tool",
-            "predicate": {
-              "items": "minecraft:firework_rocket",
-              "predicates": {
-                "minecraft:custom_data": {
-                  "catenary": {
-                    "detect": true
-                  }
+        "location": {
+          "type": "minecraft:match_tool",
+          "predicate": {
+            "items": "minecraft:firework_rocket",
+            "predicates": {
+              "minecraft:custom_data": {
+                "catenary": {
+                  "detect": true
                 }
               }
             }
           }
-        ]
+        }
       }
     }
   },
@@ -68,8 +66,8 @@ function ~/match_origin:
   return fail
 
 function ~/reimburse:
-  $execute if predicate catenary:survival_or_adventure unless items entity @s weapon.mainhand * run return run loot replace entity @s weapon.mainhand loot {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name": "$(id)","functions":[{"function":"minecraft:set_components","components":$(components)}]}]}]}
-  $execute if predicate catenary:survival_or_adventure run loot give @s loot {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name": "$(id)","functions":[{"function":"minecraft:set_components","components":$(components)}]}]}]}
+  $execute if predicate catenary:survival_or_adventure unless items entity @s weapon.mainhand * run return run loot replace entity @s weapon.mainhand loot {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name": "$(id)","modifier":[{"type":"minecraft:set_components","components":$(components)}]}]}]}
+  $execute if predicate catenary:survival_or_adventure run loot give @s loot {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name": "$(id)","modifier":[{"type":"minecraft:set_components","components":$(components)}]}]}]}
 
 function ~/take_item:
   execute if predicate catenary:survival_or_adventure run function eroxified2:item/api/decrement_mainhand
@@ -78,8 +76,61 @@ function ~/placed_on_rocket:
   scoreboard players set #rocket.used_item catenary.calc 1
   data modify storage catenary:calc rocket.entity_data set from entity @s {}
   data modify storage catenary:calc rocket.item set from storage catenary:calc rocket.entity_data.FireworksItem
+
+  scoreboard players set #rocket.outdated catenary.calc 0
+  execute if data storage catenary:calc rocket.item.components."minecraft:custom_data".catenary.settings.rope.provider.block_state.Name run scoreboard players set #rocket.outdated catenary.calc 1
+  execute if data storage catenary:calc rocket.item.components."minecraft:custom_data".catenary.settings.rope.providers[].block_state.Name run scoreboard players set #rocket.outdated catenary.calc 1
+  execute if data storage catenary:calc rocket.item.components."minecraft:custom_data".catenary.settings.decorations.provider.block_state.Name run scoreboard players set #rocket.outdated catenary.calc 1
+  execute if data storage catenary:calc rocket.item.components."minecraft:custom_data".catenary.settings.decorations.providers[].block_state.Name run scoreboard players set #rocket.outdated catenary.calc 1
+  execute if score #rocket.outdated catenary.calc matches 1 run function ~/../datafix_item
   execute on origin run function ~/../placed_on_player
   kill @s
+
+function ~/datafix_item:
+  # Changed in 26.3: block_state.Name is now block_state.id, block_state.Properties is now block_state.properties
+  data modify storage catenary:calc rocket.datafix set value {}
+  data modify storage catenary:calc rocket.datafix.settings set from storage catenary:calc rocket.item.components."minecraft:custom_data".catenary.settings
+
+  # rope
+  if data storage catenary:calc rocket.datafix.settings.rope.provider:
+    data modify storage catenary:calc rocket.datafix.provider set from storage catenary:calc rocket.datafix.settings.rope.provider
+    function ~/fix_provider
+    data modify storage catenary:calc rocket.datafix.settings.rope.provider set from storage catenary:calc rocket.datafix.provider
+  if data storage catenary:calc rocket.datafix.settings.rope.providers:
+    data modify storage catenary:calc rocket.datafix.providers set from storage catenary:calc rocket.datafix.settings.rope.providers
+    function ~/fix_providers
+    data modify storage catenary:calc rocket.datafix.settings.rope.providers set from storage catenary:calc rocket.datafix.providers
+
+  # decorations
+  if data storage catenary:calc rocket.datafix.settings.decorations.provider:
+    data modify storage catenary:calc rocket.datafix.provider set from storage catenary:calc rocket.datafix.settings.decorations.provider
+    function ~/fix_provider
+    data modify storage catenary:calc rocket.datafix.settings.decorations.provider set from storage catenary:calc rocket.datafix.provider
+  if data storage catenary:calc rocket.datafix.settings.decorations.providers:
+    data modify storage catenary:calc rocket.datafix.providers set from storage catenary:calc rocket.datafix.settings.decorations.providers
+    function ~/fix_providers
+    data modify storage catenary:calc rocket.datafix.settings.decorations.providers set from storage catenary:calc rocket.datafix.providers
+
+  data modify storage catenary:calc rocket.item.components."minecraft:custom_data".catenary.settings set from storage catenary:calc rocket.datafix.settings
+
+  function ~/fix_provider:
+    if data storage catenary:calc rocket.datafix.provider.block_state:
+      data modify storage catenary:calc rocket.datafix.provider.block_state.id set from storage catenary:calc rocket.datafix.provider.block_state.Name
+      data remove storage catenary:calc rocket.datafix.provider.block_state.Name
+      data modify storage catenary:calc rocket.datafix.provider.block_state.properties set from storage catenary:calc rocket.datafix.provider.block_state.Properties
+      data remove storage catenary:calc rocket.datafix.provider.block_state.Properties
+  
+  function ~/fix_providers:
+    data modify storage catenary:calc rocket.datafix.temp set from storage catenary:calc rocket.datafix.providers
+    data modify storage catenary:calc rocket.datafix.providers set value []
+    if data storage catenary:calc rocket.datafix.temp[0] run function ~/loop
+    function ~/loop:
+      data modify storage catenary:calc rocket.datafix.provider set from storage catenary:calc rocket.datafix.temp[0]
+      function ~/../../fix_provider
+      data modify storage catenary:calc rocket.datafix.providers append from storage catenary:calc rocket.datafix.provider
+      data remove storage catenary:calc rocket.datafix.temp[0]
+      if data storage catenary:calc rocket.datafix.temp[0] run function ~/
+
 
 function ~/placed_on_player:
   function ~/../get_storage

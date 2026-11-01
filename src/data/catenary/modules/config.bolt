@@ -36,7 +36,7 @@ class ConfigElementBoolean(ConfigElement):
     execute store result score cls.id catenary.config run data get storage catenary:calc internal.config.temp 1
   def generate_predicates(cls):
     cls.predicate_false = {
-      "condition": "minecraft:value_check",
+      "type": "minecraft:int_value_check",
       "value": {
         "type": "minecraft:score",
         "target": {
@@ -46,10 +46,10 @@ class ConfigElementBoolean(ConfigElement):
         "score": "catenary.config",
         "scale": 1
       },
-      "range": 0
+      "test": 0
     }
     cls.predicate_true = {
-      "condition": "minecraft:value_check",
+      "type": "minecraft:int_value_check",
       "value": {
         "type": "minecraft:score",
         "target": {
@@ -59,7 +59,7 @@ class ConfigElementBoolean(ConfigElement):
         "score": "catenary.config",
         "scale": 1
       },
-      "range": 1
+      "test": 1
     }
 
 class ConfigElementFloat(ConfigElement):

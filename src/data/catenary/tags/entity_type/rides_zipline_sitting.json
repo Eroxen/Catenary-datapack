@@ -8,6 +8,7 @@
     "minecraft:skeleton",
     "minecraft:wither_skeleton",
     "minecraft:bogged",
-    "minecraft:stray"
+    "minecraft:stray",
+    "minecraft:parched"
   ]
 }

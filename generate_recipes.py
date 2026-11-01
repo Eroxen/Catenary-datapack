@@ -27,7 +27,7 @@ def generate_candle_recipes():
                                 type: "block",
                                 full_length: 0.4375f,
                                 block_state: {
-                                    Name: "minecraft:""" + snakecase(colour_a) + """_candle"
+                                    id: "minecraft:""" + snakecase(colour_a) + """_candle"
                                 },
                                 transformation: {
                                     translation: [0.5f, -0.5f, 0f],
@@ -45,14 +45,14 @@ def generate_candle_recipes():
                                     type: "block",
                                     full_length: 0.4375f,
                                     block_state: {
-                                        Name: "minecraft:""" + snakecase(colour_a) + """_candle"
+                                        id: "minecraft:""" + snakecase(colour_a) + """_candle"
                                     }
                                 },
                                 {
                                     type: "block",
                                     full_length: 0.4375f,
                                     block_state: {
-                                        Name: "minecraft:""" + snakecase(colour_b) + """_candle"
+                                        id: "minecraft:""" + snakecase(colour_b) + """_candle"
                                     }
                                 }
                             ],

@@ -19,7 +19,7 @@ class DecorationItem(CatenaryItem):
   def add_description(item, lore):
     lore.append({"text":"Decorations:","color":"gray","italic":False})
     if item.decoration["type"] == "block":
-      block_name = item.decoration['block_state']['Name'].split(':')[1]
+      block_name = item.decoration['block_state']['id'].split(':')[1]
       lore.append({"text":"  Block: ","color":"light_purple","italic":False,"extra":[{"translate":f"block.minecraft.{block_name}"}]})
     if item.decoration["type"] == "item":
       item_name = item.decoration['item']['id'].split(':')[1]

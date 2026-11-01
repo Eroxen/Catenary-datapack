@@ -52,7 +52,7 @@ class InputSlot(Slot):
         self.clear()
     
     def take_item(self):
-        item modify block ~ ~ ~ f"container.{self.slot}" {function:"minecraft:set_count",count:-1,add:true}
+        item modify block ~ ~ ~ f"container.{self.slot}" {type:"minecraft:set_count",count:-1,add:true}
     
     def check_update(self):
         if self.check_func_name is not None:
@@ -145,7 +145,7 @@ class RangeToggleSlot(Slot):
             },
             "minecraft:lore": self.lore
         }
-        return {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:poisonous_potato","functions":[{"function":"minecraft:set_components","components":c}]}]}]}
+        return {"pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:poisonous_potato","modifier":[{"type":"minecraft:set_components","components":c}]}]}]}
 
 
 class GuiMetaclass(type):

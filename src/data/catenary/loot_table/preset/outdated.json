@@ -1,0 +1,144 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            {
+              "type": "minecraft:set_fireworks",
+              "flight_duration": 0
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "text": "Chain Outdated"
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "lore": [
+                {
+                  "color": "gray",
+                  "italic": false,
+                  "text": "Rope:"
+                },
+                {
+                  "color": "gray",
+                  "fallback": "  Sag: %s",
+                  "italic": false,
+                  "translate": "",
+                  "with": [
+                    1.05
+                  ]
+                },
+                {
+                  "color": "light_purple",
+                  "fallback": "  Block: %s",
+                  "italic": false,
+                  "translate": "",
+                  "with": [
+                    {
+                      "translate": "block.minecraft.iron_chain"
+                    }
+                  ]
+                },
+                "",
+                {
+                  "color": "gray",
+                  "italic": false,
+                  "text": "Decorations:"
+                },
+                {
+                  "color": "light_purple",
+                  "fallback": "  Block: %s",
+                  "italic": false,
+                  "translate": "",
+                  "with": [
+                    {
+                      "translate": "block.minecraft.lantern"
+                    }
+                  ]
+                },
+                {
+                  "color": "light_purple",
+                  "fallback": "  Block: %s",
+                  "italic": false,
+                  "translate": "",
+                  "with": [
+                    {
+                      "translate": "block.minecraft.soul_lantern"
+                    }
+                  ]
+                },
+                {
+                  "color": "#4B4A73",
+                  "extra": [
+                    {
+                      "shadow_color": -15138740,
+                      "text": "⛓"
+                    },
+                    "Catenary"
+                  ],
+                  "text": ""
+                }
+              ],
+              "mode": "replace_all"
+            },
+            {
+              "type": "minecraft:set_custom_data",
+              "tag": {
+                "catenary": {
+                  "detect": true,
+                  "settings": {
+                    "decorations": {
+                      "providers": [
+                        {
+                          "block_state": {
+                            "Name": "minecraft:lantern",
+                            "Properties": {
+                              "hanging": "false"
+                            }
+                          },
+                          "light": 15,
+                          "offset_y": -0.75,
+                          "type": "block"
+                        },
+                        {
+                          "block_state": {
+                            "Name": "minecraft:soul_lantern",
+                            "Properties": {
+                              "hanging": "false"
+                            }
+                          },
+                          "light": 10,
+                          "offset_y": -0.75,
+                          "type": "block"
+                        }
+                      ],
+                      "type": "cycle"
+                    },
+                    "rope": {
+                      "provider": {
+                        "axis": "y",
+                        "block_state": {
+                          "Name": "minecraft:iron_chain"
+                        },
+                        "type": "block"
+                      },
+                      "type": "single"
+                    },
+                    "sag": "1.05"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

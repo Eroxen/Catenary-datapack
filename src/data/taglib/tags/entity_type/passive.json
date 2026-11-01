@@ -136,6 +136,14 @@
 		{
 			"required": false,
 			"id": "minecraft:tropical_fish"
+		},
+		{
+			"required": false,
+			"id": "minecraft:copper_golem"
+		},
+		{
+			"required": false,
+			"id": "minecraft:sulfur_cube"
 		}
 	]
 }

@@ -128,6 +128,26 @@
 		{
 			"required": false,
 			"id": "minecraft:wither"
+		},
+		{
+			"required": false,
+			"id": "minecraft:bogged"
+		},
+		{
+			"required": false,
+			"id": "minecraft:creaking"
+		},
+		{
+			"required": false,
+			"id": "minecraft:zombie_nautilus"
+		},
+		{
+			"required": false,
+			"id": "minecraft:camel_husk"
+		},
+		{
+			"required": false,
+			"id": "minecraft:parched"
 		}
 	]
 }
