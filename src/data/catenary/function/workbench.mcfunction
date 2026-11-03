@@ -123,6 +123,27 @@ class DecorationMaterials(CatenaryMaterials):
                           "left_rotation":[0.0,0.0,0.383,0.924]
                         }
                       })
+  full_light_block = DecorationMaterialConfig([
+    "minecraft:glowstone",
+    "minecraft:ochre_froglight",
+    "minecraft:verdant_froglight",
+    "minecraft:pearlescent_froglight",
+    "minecraft:sea_lantern",
+    "minecraft:shroomlight"], {
+                        "type": "block",
+                        "offset_y": -1,
+                        "light": 15
+                      })
+  redstone_lamp = DecorationMaterialConfig(["minecraft:redstone_lamp"], {
+                        "type": "block",
+                        "offset_y": -1,
+                        "light": 15,
+                        "block_state": {
+                          "properties": {
+                            "lit": "true"
+                          }
+                        }
+                      })
 
                       
   spellings = DecorationMaterialConfig("#minecraft:signs", {

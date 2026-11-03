@@ -1,9 +1,10 @@
 # Changelog
 # armor stands (and easels) can now ride
 # datafixer
+# full light blocks
 
 name: Catenary
-version: v0.8.0-beta1
+version: v0.8.0
 output: build
 require:
   - bolt
@@ -12,8 +13,8 @@ require:
 
 data_pack:
   description: "Adds hanging chains & ziplines!\nBy Eroxen."
-  zipped: false
-  min_format: [121, 1]
+  zipped: true
+  min_format: [121, 0]
   max_format: 121
   load:
     - src
