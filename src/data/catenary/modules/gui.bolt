@@ -126,7 +126,7 @@ class RangeToggleSlot(Slot):
     
     def loot_table(self, state):
         c = {
-            "minecraft:max_damage": (len(self.values) - 1)*1000,
+            "minecraft:max_damage": (len(self.values) - 1)*1000 + 2,
             "minecraft:damage": (len(self.values) - 1 - state)*1000 + 1,
             "minecraft:max_stack_size": 1,
             "minecraft:item_model": self.item_model,

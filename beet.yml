@@ -4,7 +4,7 @@
 # full light blocks
 
 name: Catenary
-version: v0.8.0
+version: v0.9.0
 output: build
 require:
   - bolt
@@ -14,8 +14,8 @@ require:
 data_pack:
   description: "Adds hanging chains & ziplines!\nBy Eroxen."
   zipped: true
-  min_format: [121, 0]
-  max_format: 121
+  min_format: [129, 0]
+  max_format: 129
   load:
     - src
 
